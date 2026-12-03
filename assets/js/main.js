@@ -207,6 +207,7 @@
     if (button.dataset.action === 'reject') decideApproval(index, false);
     if (button.dataset.action === 'change-price') changePrice(index);
     if (button.dataset.action === 'reset-pin') resetKasirPin(index);
+    if (button.dataset.action === 'reset-manager-pin') resetManagerPin(index);
   }
 
   function handleBarcodeKey(event) {
@@ -251,7 +252,7 @@
           <td>${formatRp(item.price)}</td>
           <td>${item.qty}</td>
           <td><strong>${formatRp(item.price * item.qty)}</strong></td>
-          <td><button class="btn btn-danger btn-sm" type="button" data-action="remove-item" data-index="${index}">Hapus item ${escapeHtml(item.name)}</button></td>
+          <td><button class="btn btn-danger btn-sm" type="button" data-action="remove-item" data-index="${index}">Hapus</button></td>
         </tr>`).join('');
     }
     const quantity = STATE.cart.reduce((sum, item) => sum + item.qty, 0);
@@ -513,10 +514,36 @@
       <tr>
         <td><strong>${escapeHtml(user.name)}</strong></td>
         <td>${user.role === 'kasir' ? 'Kasir' : 'Manager / Owner Toko'}</td>
-        <td>${user.role === 'kasir' ? `PIN: ${escapeHtml(user.pin)}` : escapeHtml(user.email)}</td>
+        <td>${user.role === 'kasir'
+          ? `PIN: ${escapeHtml(user.pin)}`
+          : `Email: ${escapeHtml(user.email)}<br>PIN Otorisasi: ${escapeHtml(user.authPin)}`}</td>
         <td><span class="badge badge-ok">${user.active ? 'Aktif' : 'Nonaktif'}</span></td>
-        <td>${user.role === 'kasir' ? `<button class="btn btn-outline btn-sm" type="button" data-action="reset-pin" data-index="${index}">Reset PIN untuk ${escapeHtml(user.name)}</button>` : '-'}</td>
+        <td>${user.role === 'kasir'
+          ? `<button class="btn btn-outline btn-sm" type="button" data-action="reset-pin" data-index="${index}">Reset PIN untuk ${escapeHtml(user.name)}</button>`
+          : `<button class="btn btn-outline btn-sm" type="button" data-action="reset-manager-pin" data-index="${index}">Reset PIN Otorisasi Manager</button>`}</td>
       </tr>`).join('');
+  }
+
+  function resetManagerPin(index) {
+    const user = STATE.users[index];
+    if (!user || user.role !== 'manager') return;
+    const newPin = window.prompt(`Masukkan PIN otorisasi 6 digit baru untuk ${user.name}:`, '999999');
+    if (newPin === null) return;
+    if (!/^\d{6}$/.test(newPin)) {
+      window.alert('PIN harus terdiri dari 6 digit angka.');
+      return;
+    }
+    user.authPin = newPin;
+    STATE.audits.unshift({
+      time: new Date().toTimeString().slice(0, 5),
+      actor: STATE.currentUser.name,
+      role: 'Manager/Owner',
+      action: 'Reset PIN Otorisasi Manager',
+      reason: `PIN otorisasi manager ${user.name} diperbarui`
+    });
+    saveState();
+    renderUsers();
+    notify(`PIN otorisasi untuk ${user.name} berhasil diperbarui.`);
   }
 
   function resetKasirPin(index) {

@@ -13,6 +13,7 @@
 .proto-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .login-wrapper { min-height: calc(100vh - 42px); display: flex; align-items: center; justify-content: center; padding: 24px; }
 .login-card { width: 100%; max-width: 460px; padding: 32px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 25px rgb(0 0 0 / 8%); }
+.login-logo { display: block; width: 220px; max-width: 75%; height: auto; margin: 0 auto 18px; }
 .login-card h1 { margin: 0 0 6px; color: var(--primary); font-size: 1.5rem; text-align: center; }
 .login-card p.sub { margin: 0 0 24px; color: var(--muted); font-size: .9rem; text-align: center; }
 .form-instruction { margin: 0; text-align: center; font-size: .875rem; }
@@ -26,6 +27,7 @@
 .demo-hint { margin-top: 20px; padding: 12px; color: #1e3a8a; background: #eff6ff; border-radius: 8px; font-size: .8rem; }
 .app-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--border); }
 .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--primary); font-size: 1.125rem; font-weight: 700; }
+.brand-logo { display: block; width: 154px; height: 38px; object-fit: contain; object-position: left center; }
 .brand-user { color: var(--muted); font-size: .875rem; font-weight: 500; }
 .role-pill { padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; }
 .role-kasir { color: #14532d; background: #dcfce7; }
