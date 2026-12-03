@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prototipe Minimarket Management RBAC (D1)</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-hover: #1d4ed8;
+    --secondary: #0f766e;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --success: #16a34a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  .hidden { display: none !important; }
+  
+  /* Prototype Banner */
+  .proto-bar {
+    background: #1e293b; color: #f8fafc; padding: 8px 20px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    border-bottom: 2px solid #f59e0b;
+  }
+  .proto-badge { background: #f59e0b; color: #0f172a; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-right: 8px; }
+  .proto-actions button {
+    background: #334155; color: white; border: 1px solid #475569; padding: 4px 10px;
+    border-radius: 4px; cursor: pointer; font-size: 12px; margin-left: 6px;
+  }
+  .proto-actions button:hover { background: #475569; }
+
+  /* Login Screen */
+  .login-wrapper {
+    min-height: calc(100vh - 42px); display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .login-card {
+    background: var(--card); width: 100%; max-width: 420px; padding: 32px; border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08); border: 1px solid var(--border);
+  }
+  .login-card h1 { margin: 0 0 6px; font-size: 22px; text-align: center; color: var(--primary); }
+  .login-card p.sub { margin: 0 0 24px; text-align: center; color: var(--muted); font-size: 14px; }
+  .mode-tabs { display: flex; background: var(--bg); border-radius: 8px; padding: 4px; margin-bottom: 20px; }
+  .mode-tab {
+    flex: 1; padding: 8px; text-align: center; border: none; background: transparent;
+    cursor: pointer; font-weight: 600; border-radius: 6px; color: var(--muted);
+  }
+  .mode-tab.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  
+  .pin-boxes { display: flex; gap: 8px; justify-content: center; margin: 16px 0; }
+  .pin-box {
+    width: 46px; height: 54px; text-align: center; font-size: 22px; font-weight: 700;
+    border: 2px solid var(--border); border-radius: 8px; outline: none;
+  }
+  .pin-box:focus { border-color: var(--primary); }
+  
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .form-control {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px;
+  }
+  .pw-wrap { position: relative; }
+  .pw-toggle {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--primary); cursor: pointer; font-size: 12px; font-weight: 600;
+  }
+  .btn {
+    width: 100%; padding: 11px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: 0.15s;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn-sm { padding: 6px 12px; font-size: 13px; width: auto; }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-warning { background: var(--warning); color: white; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
+  
+  .error-msg { color: var(--danger); font-size: 13px; margin-top: 10px; text-align: center; min-height: 18px; }
+  .demo-hint {
+    margin-top: 20px; padding: 12px; background: #eff6ff; border-radius: 8px; font-size: 12px; color: #1e3a8a;
+  }
+
+  /* App Layout */
+  .app-header {
+    background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .brand { font-weight: 700; font-size: 18px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+  .role-pill { font-size: 12px; padding: 3px 10px; border-radius: 999px; font-weight: 600; }
+  .role-kasir { background: #dcfce7; color: #166534; }
+  .role-manager { background: #dbeafe; color: #1e40af; }
+  
+  .nav-tabs { display: flex; gap: 8px; background: var(--card); padding: 10px 24px; border-bottom: 1px solid var(--border); }
+  .nav-btn {
+    padding: 8px 14px; border: none; background: transparent; border-radius: 6px;
+    cursor: pointer; font-weight: 600; color: var(--muted); font-size: 14px;
+  }
+  .nav-btn.active { background: #eff6ff; color: var(--primary); }
+  
+  .container { max-width: 1240px; margin: 20px auto; padding: 0 20px; }
+  .grid-pos { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; }
+  .card { background: var(--card); border-radius: 10px; border: 1px solid var(--border); padding: 20px; margin-bottom: 20px; }
+  .card h2 { margin: 0 0 14px; font-size: 17px; display: flex; justify-content: space-between; align-items: center; }
+  
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f8fafc; font-weight: 600; color: var(--muted); }
+  
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+  .kpi-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .kpi-title { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+  .kpi-val { font-size: 24px; font-weight: 700; margin: 6px 0 4px; }
+  .kpi-sub { font-size: 12px; color: var(--secondary); }
+
+  .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; }
+  .summary-total { font-size: 22px; font-weight: 700; border-top: 2px solid var(--border); padding-top: 12px; margin-top: 12px; }
+  
+  .badge { padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .badge-warn { background: #fef3c7; color: #92400e; }
+  .badge-danger { background: #fee2e2; color: #991b1b; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+    display: flex; align-items: center; justify-content: center; z-index: 100;
+  }
+  .modal {
+    background: white; width: 100%; max-width: 400px; border-radius: 12px; padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+  }
+  .modal h3 { margin: 0 0 8px; }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: white;
+    padding: 12px 18px; border-radius: 8px; font-size: 14px; z-index: 200; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<!-- Prototype Quick-Switch Toolbar -->
+<div class="proto-bar">
+  <div>
+    <span class="proto-badge">MODE PROTOTIPE (BUKAN PRODUKSI)</span>
+    <span>Minimarket Management RBAC — Interactive Wireframe v1.0</span>
+  </div>
+  <div class="proto-actions">
+    <span>Quick-Switch Uji RBAC:</span>
+    <button onclick="quickSwitch('kasir')">Masuk sebagai Kasir</button>
+    <button onclick="quickSwitch('manager')">Masuk sebagai Manager/Owner</button>
+    <button onclick="attemptUnauthorizedRoute()">Uji Akses Ilegal ke Halaman Manager (TC-02)</button>
+  </div>
+</div>
+
+<!-- SCREEN 1: LOGIN -->
+<div id="screen-login" class="login-wrapper">
+  <div class="login-card">
+    <h1>Minimarket POS & RBAC</h1>
+    <p class="sub">Pintu Masuk Tunggal — Sistem Terkendali Peran</p>
+    
+    <div class="mode-tabs">
+      <button id="tab-pin" class="mode-tab active" onclick="switchLoginMode('pin')">PIN 6 Digit (Kasir)</button>
+      <button id="tab-email" class="mode-tab" onclick="switchLoginMode('email')">Email & Sandi (Manager)</button>
+    </div>
+
+    <!-- Mode PIN Kasir -->
+    <form id="form-pin" onsubmit="handlePinLogin(event)">
+      <div style="text-align:center; font-size:13px; color:var(--muted);">Masukkan 6 digit PIN Kasir Anda</div>
+      <div class="pin-boxes" id="pin-container">
+        <input type="password" maxlength="1" class="pin-box" inputmode="numeric" required>
+        <input type="password" maxlength="1" class="pin-box" inputmode="numeric" required>
+        <input type="password" maxlength="1" class="pin-box" inputmode="numeric" required>
+        <input type="password" maxlength="1" class="pin-box" inputmode="numeric" required>
+        <input type="password" maxlength="1" class="pin-box" inputmode="numeric" required>
+        <input type="password" maxlength="1" class="pin-box" inputmode="numeric" required>
+      </div>
+      <button type="submit" id="btn-login-pin" class="btn btn-primary">Masuk sebagai Kasir</button>
+    </form>
+
+    <!-- Mode Email Manager -->
+    <form id="form-email" class="hidden" onsubmit="handleEmailLogin(event)">
+      <div class="form-group">
+        <label>Email Manager / Owner</label>
+        <input type="email" id="login-email" class="form-control" placeholder="manager@minimarket.id" required>
+      </div>
+      <div class="form-group">
+        <label>Kata Sandi</label>
+        <div class="pw-wrap">
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+          <button type="button" class="pw-toggle" onclick="togglePassword()">Tampilkan</button>
+        </div>
+      </div>
+      <button type="submit" id="btn-login-email" class="btn btn-primary">Masuk sebagai Manager/Owner</button>
+    </form>
+
+    <div id="login-error" class="error-msg"></div>
+
+    <div class="demo-hint">
+      <strong>Kredensial Uji Prototipe:</strong><br>
+      • Kasir (Budi): PIN <code>123456</code> | Kasir (Siti): PIN <code>654321</code><br>
+      • Manager/Owner (Andi): <code>manager@minimarket.id</code> / <code>admin123</code> (PIN Otorisasi: <code>999999</code>)
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL (AUTHENTICATED) -->
+<div id="app-shell" class="hidden">
+  <header class="app-header">
+    <div class="brand">
+      <span>Minimarket Mart</span>
+      <span id="header-role-badge" class="role-pill"></span>
+      <span id="header-user-name" style="font-size:14px; font-weight:500; color:var(--muted);"></span>
+    </div>
+    <div>
+      <button class="btn btn-outline btn-sm" onclick="logout()">Keluar (Logout)</button>
+    </div>
+  </header>
+
+  <!-- Navigation guarded by RBAC -->
+  <nav id="rbac-nav" class="nav-tabs"></nav>
+
+  <!-- SCREEN 2: KASIR WORKSPACE -->
+  <main id="view-kasir-pos" class="container hidden">
+    <div class="grid-pos">
+      <div>
+        <div class="card">
+          <h2>
+            <span>Layar Transaksi (POS)</span>
+            <span style="font-size:12px; color:var(--muted); font-weight:400;">Fokus otomatis pada kolom barcode</span>
+          </h2>
+          <div style="display:flex; gap:10px; margin-bottom:14px;">
+            <input type="text" id="barcode-input" class="form-control" placeholder="Pindai barcode atau ketik kode (cth: BRG01, BRG02, BRG03, BRG04, BRG05) lalu Enter..." onkeydown="handleBarcodeKey(event)">
+            <button class="btn btn-primary btn-sm" onclick="addProductFromInput()">Tambah</button>
+          </div>
+          <div style="margin-bottom:14px; display:flex; gap:6px; flex-wrap:wrap;">
+            <span style="font-size:12px; color:var(--muted); align-self:center;">Katalog Cepat:</span>
+            <button class="btn btn-outline btn-sm" onclick="addToCart('BRG01')">BRG01 - Beras 5kg (Rp 68.000)</button>
+            <button class="btn btn-outline btn-sm" onclick="addToCart('BRG02')">BRG02 - Minyak 2L (Rp 34.000)</button>
+            <button class="btn btn-outline btn-sm" onclick="addToCart('BRG03')">BRG03 - Gula 1kg (Rp 17.500)</button>
+            <button class="btn btn-outline btn-sm" onclick="addToCart('BRG04')">BRG04 - Susu UHT (Rp 18.000)</button>
+            <button class="btn btn-outline btn-sm" onclick="addToCart('BRG05')">BRG05 - Mie Instan (Rp 3.500)</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Nama Barang</th>
+                <th>Harga Jual</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+                <th>Aksi (Terproteksi)</th>
+              </tr>
+            </thead>
+            <tbody id="cart-tbody">
+              <tr><td colspan="6" style="text-align:center; color:var(--muted);">Keranjang masih kosong.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Ringkasan Pembayaran</h2>
+          <div class="summary-row"><span>Jumlah Item</span><span id="pos-qty">0</span></div>
+          <div class="summary-row"><span>Subtotal</span><span id="pos-subtotal">Rp 0</span></div>
+          <div class="summary-row"><span>Diskon Manual</span><span id="pos-discount" style="color:var(--danger);">Rp 0</span></div>
+          <div class="summary-row summary-total"><span>Total Bayar</span><span id="pos-total">Rp 0</span></div>
+
+          <div style="margin:16px 0; display:flex; gap:8px;">
+            <button class="btn btn-warning btn-sm" onclick="requestDiscountAuth()">🔒 Diskon Manual (Otorisasi)</button>
+            <button class="btn btn-danger btn-sm" onclick="requestVoidTransaction()">🔒 Ajukan Void Transaksi</button>
+          </div>
+
+          <div class="form-group">
+            <label>Metode Pembayaran</label>
+            <select id="pay-method" class="form-control" onchange="toggleCashCalc()">
+              <option value="tunai">Tunai (Cash)</option>
+              <option value="qris">Non-Tunai (QRIS / Debit)</option>
+            </select>
+          </div>
+
+          <div id="cash-calc-box" class="form-group">
+            <label>Uang Diterima (Rp)</label>
+            <input type="number" id="cash-received" class="form-control" placeholder="0" oninput="calculateChange()">
+            <div style="margin-top:8px; font-weight:700; color:var(--secondary);">
+              Kembalian: <span id="cash-change">Rp 0</span>
+            </div>
+          </div>
+
+          <button class="btn btn-success" onclick="completeTransaction()">Selesaikan Pembayaran</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCREEN 2B: KASIR STOK VIEW-ONLY -->
+  <main id="view-kasir-stok" class="container hidden">
+    <div class="card">
+      <h2>
+        <span>Ketersediaan Stok Barang (Mode Lihat Saja / Read-Only)</span>
+        <span class="badge badge-warn">HPP & Margin Disembunyikan oleh RBAC</span>
+      </h2>
+      <table>
+        <thead>
+          <tr><th>Kode</th><th>Nama Barang</th><th>Harga Jual</th><th>Sisa Stok</th><th>Status</th></tr>
+        </thead>
+        <tbody id="kasir-stok-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- SCREEN 3: MANAGER / OWNER OPERATIONAL CENTER -->
+  <main id="view-manager-dashboard" class="container hidden">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Omzet Hari Ini (Shift Berjalan)</div>
+        <div class="kpi-val" id="kpi-omzet">Rp 4.850.000</div>
+        <div class="kpi-sub">Periode: Hari Ini (03 Des 2026)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Jumlah Transaksi</div>
+        <div class="kpi-val" id="kpi-trx">64</div>
+        <div class="kpi-sub">Periode: Hari Ini</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Rata-rata Nilai Transaksi</div>
+        <div class="kpi-val" id="kpi-avg">Rp 75.781</div>
+        <div class="kpi-sub">Periode: Hari Ini</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Laba Kotor (Hanya Manager/Owner)</div>
+        <div class="kpi-val" id="kpi-profit" style="color:var(--success);">Rp 1.120.000</div>
+        <div class="kpi-sub">Margin Rata-rata: 23.1%</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Antrean Persetujuan Aksi Sensitif</h2>
+      <table>
+        <thead>
+          <tr><th>Waktu</th><th>Jenis Aksi</th><th>Pelaku (Kasir)</th><th>Detail & Alasan</th><th>Keputusan Manager</th></tr>
+        </thead>
+        <tbody id="approval-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Pantauan Stok, HPP & Manajemen Harga Jual</h2>
+      <table>
+        <thead>
+          <tr><th>Kode</th><th>Nama Barang</th><th>Harga Modal (HPP)</th><th>Harga Jual</th><th>Margin</th><th>Stok</th><th>Kedaluwarsa</th><th>Aksi</th></tr>
+        </thead>
+        <tbody id="manager-stok-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <main id="view-manager-audit" class="container hidden">
+    <div class="card">
+      <h2>
+        <span>Jejak Audit Aktivitas Sensitif (Immutable / Hanya Baca)</span>
+        <span class="badge badge-ok">Tidak Dapat Dihapus</span>
+      </h2>
+      <table>
+        <thead>
+          <tr><th>Waktu</th><th>Pelaku</th><th>Peran</th><th>Aktivitas</th><th>Alasan / Keterangan</th></tr>
+        </thead>
+        <tbody id="audit-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <main id="view-manager-users" class="container hidden">
+    <div class="card">
+      <h2>Manajemen Pengguna & Reset PIN Kasir</h2>
+      <table>
+        <thead>
+          <tr><th>Nama</th><th>Peran</th><th>Kredensial</th><th>Status</th><th>Aksi</th></tr>
+        </thead>
+        <tbody id="users-tbody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL OTORISASI MANAGER -->
+<div id="auth-modal" class="modal-backdrop hidden">
+  <div class="modal">
+    <h3 id="modal-title">Otorisasi Manager Diperlukan</h3>
+    <p id="modal-desc" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
+    <div id="modal-extra-fields"></div>
+    <div class="form-group">
+      <label>PIN Otorisasi Manager (6 Digit)</label>
+      <input type="password" id="manager-auth-pin" class="form-control" maxlength="6" placeholder="Masukkan PIN Manager (999999)">
+    </div>
+    <div id="modal-error" class="error-msg" style="margin-bottom:10px;"></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end;">
+      <button class="btn btn-outline btn-sm" onclick="closeAuthModal()">Batal</button>
+      <button class="btn btn-primary btn-sm" onclick="submitManagerAuth()">Verifikasi & Jalankan</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+// --- STATE & MOCK DATABASE ---
+const STATE = {
+  currentUser: null,
+  activeView: null,
+  failedAttempts: 0,
+  lockUntil: 0,
+  omzetToday: 4850000,
+  trxToday: 64,
+  profitToday: 1120000,
+  cart: [],
+  discount: 0,
+  pendingAction: null,
+  products: [
+    { code: 'BRG01', name: 'Beras Premium 5kg', hpp: 56000, price: 68000, stock: 18, exp: '2027-06-01' },
+    { code: 'BRG02', name: 'Minyak Goreng 2L', hpp: 28500, price: 34000, stock: 6, exp: '2027-02-15' },
+    { code: 'BRG03', name: 'Gula Pasir 1kg', hpp: 14000, price: 17500, stock: 25, exp: '2027-08-10' },
+    { code: 'BRG04', name: 'Susu UHT Full Cream 1L', hpp: 14200, price: 18000, stock: 4, exp: '2026-12-20' },
+    { code: 'BRG05', name: 'Mie Instan Goreng', hpp: 2600, price: 3500, stock: 80, exp: '2027-04-11' }
+  ],
+  users: [
+    { id: 'U1', name: 'Budi Santoso', role: 'kasir', pin: '123456', active: true },
+    { id: 'U2', name: 'Siti Aminah', role: 'kasir', pin: '654321', active: true },
+    { id: 'U3', name: 'Andi Wijaya (Owner)', role: 'manager', email: 'manager@minimarket.id', pass: 'admin123', authPin: '999999', active: true }
+  ],
+  approvals: [
+    { id: 'APR-01', time: '14:20', type: 'Selisih Stok Opname', actor: 'Budi Santoso', detail: 'BRG04 Susu UHT selisih -1 dus (kemasan penyok)', status: 'pending' }
+  ],
+  audits: [
+    { time: '13:05', actor: 'Andi Wijaya', role: 'Manager/Owner', action: 'Ubah Harga Jual', reason: 'BRG01 Beras 5kg: Rp 66.000 -> Rp 68.000 (penyesuaian supplier)' },
+    { time: '11:42', actor: 'Budi Santoso (Otorisasi: Andi Wijaya)', role: 'Kasir', action: 'Hapus Item Keranjang', reason: 'Pelanggan batal membeli Minyak Goreng 2L' }
+  ]
+};
+
+// --- ROLE PERMISSIONS (LAYER 2 & 3 GUARD) ---
+const ROLE_VIEWS = {
+  kasir: ['view-kasir-pos', 'view-kasir-stok'],
+  manager: ['view-manager-dashboard', 'view-manager-audit', 'view-manager-users']
+};
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  setTimeout(() => t.classList.add('hidden'), 3200);
+}
+
+// --- LOGIN LOGIC ---
+function switchLoginMode(mode) {
+  document.getElementById('login-error').textContent = '';
+  if (mode === 'pin') {
+    document.getElementById('tab-pin').classList.add('active');
+    document.getElementById('tab-email').classList.remove('active');
+    document.getElementById('form-pin').classList.remove('hidden');
+    document.getElementById('form-email').classList.add('hidden');
+    document.querySelectorAll('.pin-box')[0].focus();
+  } else {
+    document.getElementById('tab-email').classList.add('active');
+    document.getElementById('tab-pin').classList.remove('active');
+    document.getElementById('form-email').classList.remove('hidden');
+    document.getElementById('form-pin').classList.add('hidden');
+    document.getElementById('login-email').focus();
+  }
+}
+
+const pinBoxes = document.querySelectorAll('.pin-box');
+pinBoxes.forEach((box, idx) => {
+  box.addEventListener('input', () => {
+    if (box.value && idx < pinBoxes.length - 1) pinBoxes[idx + 1].focus();
+  });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'Backspace' && !box.value && idx > 0) pinBoxes[idx - 1].focus();
+  });
+});
+
+function checkLockout() {
+  if (Date.now() < STATE.lockUntil) {
+    const sec = Math.ceil((STATE.lockUntil - Date.now()) / 1000);
+    document.getElementById('login-error').textContent = `Terlalu banyak percobaan gagal. Akun terkunci ${sec} detik.`;
+    return true;
+  }
+  return false;
+}
+
+function registerFailedAttempt() {
+  STATE.failedAttempts++;
+  if (STATE.failedAttempts >= 5) {
+    STATE.lockUntil = Date.now() + 60000;
+    STATE.failedAttempts = 0;
+    document.getElementById('login-error').textContent = '5 kali gagal login. Tombol Masuk dinonaktifkan selama 60 detik.';
+  } else {
+    document.getElementById('login-error').textContent = `Kredensial salah. Sisa percobaan: ${5 - STATE.failedAttempts} kali.`;
+  }
+}
+
+function handlePinLogin(e) {
+  e.preventDefault();
+  if (checkLockout()) return;
+  const pin = Array.from(pinBoxes).map(b => b.value).join('');
+  if (pin.length < 6) {
+    document.getElementById('login-error').textContent = 'PIN harus terdiri dari 6 digit.';
+    return;
+  }
+  const user = STATE.users.find(u => u.role === 'kasir' && u.pin === pin && u.active);
+  if (!user) return registerFailedAttempt();
+  STATE.failedAttempts = 0;
+  establishSession(user);
+}
+
+function handleEmailLogin(e) {
+  e.preventDefault();
+  if (checkLockout()) return;
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-password').value;
+  const user = STATE.users.find(u => u.role === 'manager' && u.email === email && u.pass === pass && u.active);
+  if (!user) return registerFailedAttempt();
+  STATE.failedAttempts = 0;
+  establishSession(user);
+}
+
+function togglePassword() {
+  const inp = document.getElementById('login-password');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function quickSwitch(role) {
+  const user = STATE.users.find(u => u.role === role);
+  establishSession(user);
+  showToast(`Quick-Switch Prototipe: Beralih ke peran ${role.toUpperCase()}`);
+}
+
+function establishSession(user) {
+  STATE.currentUser = user;
+  document.getElementById('login-error').textContent = '';
+  pinBoxes.forEach(b => b.value = '');
+  document.getElementById('screen-login').classList.add('hidden');
+  document.getElementById('app-shell').classList.remove('hidden');
+
+  const badge = document.getElementById('header-role-badge');
+  badge.textContent = user.role === 'kasir' ? 'PERAN: KASIR' : 'PERAN: MANAGER / OWNER TOKO';
+  badge.className = 'role-pill ' + (user.role === 'kasir' ? 'role-kasir' : 'role-manager');
+  document.getElementById('header-user-name').textContent = `(${user.name})`;
+
+  renderNav();
+  if (user.role === 'kasir') {
+    navigateTo('view-kasir-pos');
+  } else {
+    navigateTo('view-manager-dashboard');
+  }
+}
+
+function logout() {
+  STATE.currentUser = null;
+  STATE.activeView = null;
+  document.getElementById('app-shell').classList.add('hidden');
+  document.getElementById('screen-login').classList.remove('hidden');
+  showToast('Sesi diakhiri dan data sesi dibersihkan.');
+}
+
+// --- ROUTING & RBAC GUARD ---
+function renderNav() {
+  const nav = document.getElementById('rbac-nav');
+  if (STATE.currentUser.role === 'kasir') {
+    nav.innerHTML = `
+      <button class="nav-btn" data-view="view-kasir-pos" onclick="navigateTo('view-kasir-pos')">Layar Transaksi (POS)</button>
+      <button class="nav-btn" data-view="view-kasir-stok" onclick="navigateTo('view-kasir-stok')">Cek Stok (Lihat Saja)</button>
+    `;
+  } else {
+    nav.innerHTML = `
+      <button class="nav-btn" data-view="view-manager-dashboard" onclick="navigateTo('view-manager-dashboard')">Operational Center & Persetujuan</button>
+      <button class="nav-btn" data-view="view-manager-audit" onclick="navigateTo('view-manager-audit')">Jejak Audit Aktivitas</button>
+      <button class="nav-btn" data-view="view-manager-users" onclick="navigateTo('view-manager-users')">Manajemen Pengguna & PIN</button>
+    `;
+  }
+}
+
+function navigateTo(viewId) {
+  if (!STATE.currentUser) return;
+  const allowed = ROLE_VIEWS[STATE.currentUser.role] || [];
+  if (!allowed.includes(viewId)) {
+    alert(`AKSES DITOLAK (RBAC Guard):
+Peran "${STATE.currentUser.role.toUpperCase()}" tidak memiliki hak membuka halaman "${viewId}".
+Anda akan dialihkan kembali ke dasbor yang sah.`);
+    navigateTo(allowed[0]);
+    return;
+  }
+
+  document.querySelectorAll('main.container').forEach(el => el.classList.add('hidden'));
+  document.getElementById(viewId).classList.remove('hidden');
+  STATE.activeView = viewId;
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === viewId);
+  });
+
+  if (viewId === 'view-kasir-pos') {
+    renderCart();
+    setTimeout(() => document.getElementById('barcode-input').focus(), 50);
+  } else if (viewId === 'view-kasir-stok') {
+    renderKasirStok();
+  } else if (viewId === 'view-manager-dashboard') {
+    renderManagerDashboard();
+  } else if (viewId === 'view-manager-audit') {
+    renderAudit();
+  } else if (viewId === 'view-manager-users') {
+    renderUsers();
+  }
+}
+
+function attemptUnauthorizedRoute() {
+  if (!STATE.currentUser) {
+    alert('Silakan login sebagai Kasir terlebih dahulu untuk menguji penolakan akses langsung (TC-02).');
+    return;
+  }
+  navigateTo('view-manager-dashboard');
+}
+
+// --- KASIR POS LOGIC ---
+function formatRp(num) {
+  return 'Rp ' + num.toLocaleString('id-ID');
+}
+
+function handleBarcodeKey(e) {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    addProductFromInput();
+  }
+}
+
+function addProductFromInput() {
+  const inp = document.getElementById('barcode-input');
+  const code = inp.value.trim().toUpperCase();
+  if (!code) return;
+  addToCart(code);
+  inp.value = '';
+  inp.focus();
+}
+
+function addToCart(code) {
+  const prod = STATE.products.find(p => p.code === code);
+  if (!prod) {
+    showToast(`Kode barang "${code}" tidak ditemukan.`);
+    return;
+  }
+  const existing = STATE.cart.find(item => item.code === code);
+  if (existing) {
+    existing.qty++;
+  } else {
+    STATE.cart.push({ code: prod.code, name: prod.name, price: prod.price, hpp: prod.hpp, qty: 1 });
+  }
+  renderCart();
+}
+
+function renderCart() {
+  const tbody = document.getElementById('cart-tbody');
+  if (STATE.cart.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">Keranjang masih kosong.</td></tr>';
+  } else {
+    tbody.innerHTML = STATE.cart.map((item, idx) => `
+      <tr>
+        <td><strong>${item.code}</strong></td>
+        <td>${item.name}</td>
+        <td>${formatRp(item.price)}</td>
+        <td>${item.qty}</td>
+        <td><strong>${formatRp(item.price * item.qty)}</strong></td>
+        <td><button class="btn btn-danger btn-sm" onclick="requestDeleteItem(${idx})">🔒 Hapus</button></td>
+      </tr>
+    `).join('');
+  }
+
+  const totalQty = STATE.cart.reduce((s, i) => s + i.qty, 0);
+  const subtotal = STATE.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+  const total = Math.max(0, subtotal - STATE.discount);
+
+  document.getElementById('pos-qty').textContent = totalQty;
+  document.getElementById('pos-subtotal').textContent = formatRp(subtotal);
+  document.getElementById('pos-discount').textContent = '- ' + formatRp(STATE.discount);
+  document.getElementById('pos-total').textContent = formatRp(total);
+  calculateChange();
+}
+
+function toggleCashCalc() {
+  const method = document.getElementById('pay-method').value;
+  document.getElementById('cash-calc-box').classList.toggle('hidden', method !== 'tunai');
+}
+
+function calculateChange() {
+  const subtotal = STATE.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+  const total = Math.max(0, subtotal - STATE.discount);
+  const received = parseInt(document.getElementById('cash-received').value || '0', 10);
+  const change = Math.max(0, received - total);
+  document.getElementById('cash-change').textContent = formatRp(change);
+}
+
+function completeTransaction() {
+  if (STATE.cart.length === 0) {
+    showToast('Keranjang kosong. Tambahkan barang terlebih dahulu.');
+    return;
+  }
+  const subtotal = STATE.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+  const total = Math.max(0, subtotal - STATE.discount);
+  const method = document.getElementById('pay-method').value;
+
+  if (method === 'tunai') {
+    const received = parseInt(document.getElementById('cash-received').value || '0', 10);
+    if (received < total) {
+      showToast('Uang tunai yang diterima kurang dari total bayar.');
+      return;
+    }
+  }
+
+  const totalHpp = STATE.cart.reduce((s, i) => s + (i.hpp * i.qty), 0);
+  STATE.cart.forEach(c => {
+    const p = STATE.products.find(x => x.code === c.code);
+    if (p) p.stock = Math.max(0, p.stock - c.qty);
+  });
+
+  STATE.omzetToday += total;
+  STATE.trxToday += 1;
+  STATE.profitToday += (total - totalHpp);
+
+  STATE.cart = [];
+  STATE.discount = 0;
+  document.getElementById('cash-received').value = '';
+  renderCart();
+  document.getElementById('barcode-input').focus();
+  showToast('Transaksi berhasil diselesaikan!');
+}
+
+// --- SENSITIVE ACTIONS & MANAGER AUTH MODAL ---
+function requestDeleteItem(idx) {
+  const item = STATE.cart[idx];
+  STATE.pendingAction = { type: 'delete_item', idx, itemName: item.name };
+  openAuthModal(
+    'Otorisasi Hapus Item Keranjang',
+    `Kasir meminta penghapusan "${item.name}" dari keranjang. Masukkan PIN Manager untuk menyetujui.`
+  );
+}
+
+function requestDiscountAuth() {
+  if (STATE.cart.length === 0) return showToast('Keranjang masih kosong.');
+  STATE.pendingAction = { type: 'discount' };
+  openAuthModal(
+    'Otorisasi Diskon Manual',
+    'Masukkan nominal diskon (Rp) dan PIN Manager.',
+    `<div class="form-group"><label>Nominal Diskon (Rp)</label><input type="number" id="modal-discount-val" class="form-control" value="5000"></div>`
+  );
+}
+
+function requestVoidTransaction() {
+  if (STATE.cart.length === 0) return showToast('Tidak ada transaksi aktif di keranjang.');
+  STATE.pendingAction = { type: 'void_queue' };
+  openAuthModal(
+    'Ajukan Pembatalan (Void) Transaksi ke Antrean',
+    'Pengajuan akan masuk ke Antrean Persetujuan Manager.',
+    `<div class="form-group"><label>Alasan Pembatalan</label><input type="text" id="modal-void-reason" class="form-control" placeholder="Contoh: Salah input seluruh pesanan" required></div>`
+  );
+}
+
+function openAuthModal(title, desc, extraHtml = '') {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-desc').textContent = desc;
+  document.getElementById('modal-extra-fields').innerHTML = extraHtml;
+  document.getElementById('manager-auth-pin').value = '';
+  document.getElementById('modal-error').textContent = '';
+  document.getElementById('auth-modal').classList.remove('hidden');
+  setTimeout(() => document.getElementById('manager-auth-pin').focus(), 50);
+}
+
+function closeAuthModal() {
+  document.getElementById('auth-modal').classList.add('hidden');
+  STATE.pendingAction = null;
+}
+
+function submitManagerAuth() {
+  const pin = document.getElementById('manager-auth-pin').value;
+  const manager = STATE.users.find(u => u.role === 'manager' && u.authPin === pin);
+  const act = STATE.pendingAction;
+
+  if (act && act.type === 'void_queue') {
+    const reason = document.getElementById('modal-void-reason').value.trim() || 'Permintaan pembatalan kasir';
+    const totalVal = STATE.cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    STATE.approvals.unshift({
+      id: 'APR-0' + (STATE.approvals.length + 1),
+      time: new Date().toTimeString().slice(0,5),
+      type: 'Void Transaksi POS',
+      actor: STATE.currentUser.name,
+      detail: `Total ${formatRp(totalVal)} — Alasan: ${reason}`,
+      status: 'pending'
+    });
+    STATE.cart = [];
+    STATE.discount = 0;
+    renderCart();
+    closeAuthModal();
+    showToast('Pengajuan Void terkirim ke Antrean Persetujuan Manager.');
+    return;
+  }
+
+  if (!manager) {
+    document.getElementById('modal-error').textContent = 'PIN Otorisasi Manager salah! Aksi ditolak.';
+    return;
+  }
+
+  const now = new Date().toTimeString().slice(0,5);
+  if (act.type === 'delete_item') {
+    STATE.cart.splice(act.idx, 1);
+    STATE.audits.unshift({
+      time: now,
+      actor: `${STATE.currentUser.name} (Otorisasi: ${manager.name})`,
+      role: 'Kasir',
+      action: 'Hapus Item Keranjang',
+      reason: `Menghapus ${act.itemName} dengan PIN otorisasi langsung`
+    });
+    renderCart();
+    showToast(`Item "${act.itemName}" dihapus atas otorisasi ${manager.name}.`);
+  } else if (act.type === 'discount') {
+    const discVal = parseInt(document.getElementById('modal-discount-val').value || '0', 10);
+    STATE.discount = discVal;
+    STATE.audits.unshift({
+      time: now,
+      actor: `${STATE.currentUser.name} (Otorisasi: ${manager.name})`,
+      role: 'Kasir',
+      action: 'Diskon Manual',
+      reason: `Memberikan diskon sebesar ${formatRp(discVal)}`
+    });
+    renderCart();
+    showToast(`Diskon ${formatRp(discVal)} diterapkan atas otorisasi ${manager.name}.`);
+  }
+  closeAuthModal();
+}
+
+// --- KASIR STOK READ ONLY ---
+function renderKasirStok() {
+  const tbody = document.getElementById('kasir-stok-tbody');
+  tbody.innerHTML = STATE.products.map(p => `
+    <tr>
+      <td><strong>${p.code}</strong></td>
+      <td>${p.name}</td>
+      <td>${formatRp(p.price)}</td>
+      <td>${p.stock} unit</td>
+      <td>${p.stock <= 6 ? '<span class="badge badge-warn">Stok Menipis</span>' : '<span class="badge badge-ok">Tersedia</span>'}</td>
+    </tr>
+  `).join('');
+}
+
+// --- MANAGER DASHBOARD ---
+function renderManagerDashboard() {
+  document.getElementById('kpi-omzet').textContent = formatRp(STATE.omzetToday);
+  document.getElementById('kpi-trx').textContent = STATE.trxToday;
+  document.getElementById('kpi-avg').textContent = formatRp(Math.round(STATE.omzetToday / STATE.trxToday));
+  document.getElementById('kpi-profit').textContent = formatRp(STATE.profitToday);
+
+  const appBody = document.getElementById('approval-tbody');
+  if (STATE.approvals.length === 0) {
+    appBody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">Tidak ada antrean menunggu persetujuan.</td></tr>';
+  } else {
+    appBody.innerHTML = STATE.approvals.map((a, idx) => `
+      <tr>
+        <td>${a.time}</td>
+        <td><strong>${a.type}</strong></td>
+        <td>${a.actor}</td>
+        <td>${a.detail}</td>
+        <td>
+          <button class="btn btn-success btn-sm" onclick="decideApproval(${idx}, true)">Setujui</button>
+          <button class="btn btn-danger btn-sm" onclick="decideApproval(${idx}, false)">Tolak</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  const stokBody = document.getElementById('manager-stok-tbody');
+  stokBody.innerHTML = STATE.products.map((p, idx) => {
+    const margin = Math.round(((p.price - p.hpp) / p.price) * 100);
+    return `
+      <tr>
+        <td><strong>${p.code}</strong></td>
+        <td>${p.name}</td>
+        <td>${formatRp(p.hpp)}</td>
+        <td><strong>${formatRp(p.price)}</strong></td>
+        <td><span class="badge badge-ok">${margin}%</span></td>
+        <td>${p.stock <= 6 ? `<span class="badge badge-danger">${p.stock} (Menipis)</span>` : p.stock}</td>
+        <td>${p.exp}</td>
+        <td><button class="btn btn-outline btn-sm" onclick="changePrice(${idx})">Ubah Harga</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function decideApproval(idx, approved) {
+  const item = STATE.approvals[idx];
+  STATE.approvals.splice(idx, 1);
+  STATE.audits.unshift({
+    time: new Date().toTimeString().slice(0,5),
+    actor: STATE.currentUser.name,
+    role: 'Manager/Owner',
+    action: approved ? `Menyetujui ${item.type}` : `Menolak ${item.type}`,
+    reason: `${item.detail} (Pengaju: ${item.actor})`
+  });
+  renderManagerDashboard();
+  showToast(`Pengajuan ${item.type} telah ${approved ? 'disetujui' : 'ditolak'} dan dicatat di audit.`);
+}
+
+function changePrice(idx) {
+  const p = STATE.products[idx];
+  const newPriceStr = prompt(`Ubah harga jual untuk "${p.name}"
+Harga saat ini: ${p.price}
+Masukkan harga jual baru (Rp):`, p.price);
+  if (!newPriceStr) return;
+  const newPrice = parseInt(newPriceStr, 10);
+  if (isNaN(newPrice) || newPrice <= 0) return alert('Harga tidak valid.');
+  const oldPrice = p.price;
+  p.price = newPrice;
+  STATE.audits.unshift({
+    time: new Date().toTimeString().slice(0,5),
+    actor: STATE.currentUser.name,
+    role: 'Manager/Owner',
+    action: 'Ubah Harga Jual',
+    reason: `${p.code} (${p.name}): ${formatRp(oldPrice)} -> ${formatRp(newPrice)}`
+  });
+  renderManagerDashboard();
+  showToast(`Harga ${p.name} diperbarui menjadi ${formatRp(newPrice)}.`);
+}
+
+function renderAudit() {
+  document.getElementById('audit-tbody').innerHTML = STATE.audits.map(a => `
+    <tr>
+      <td>${a.time}</td>
+      <td><strong>${a.actor}</strong></td>
+      <td>${a.role}</td>
+      <td>${a.action}</td>
+      <td>${a.reason}</td>
+    </tr>
+  `).join('');
+}
+
+function renderUsers() {
+  document.getElementById('users-tbody').innerHTML = STATE.users.map((u, idx) => `
+    <tr>
+      <td><strong>${u.name}</strong></td>
+      <td>${u.role === 'kasir' ? 'Kasir' : 'Manager / Owner Toko'}</td>
+      <td>${u.role === 'kasir' ? 'PIN: ' + u.pin : u.email}</td>
+      <td><span class="badge badge-ok">Aktif</span></td>
+      <td>${u.role === 'kasir' ? `<button class="btn btn-outline btn-sm" onclick="resetKasirPin(${idx})">Reset PIN</button>` : '-'}</td>
+    </tr>
+  `).join('');
+}
+
+function resetKasirPin(idx) {
+  const u = STATE.users[idx];
+  const newPin = prompt(`Masukkan PIN 6 digit baru untuk ${u.name}:`, '112233');
+  if (!newPin || newPin.length !== 6) return alert('PIN harus 6 digit.');
+  u.pin = newPin;
+  STATE.audits.unshift({
+    time: new Date().toTimeString().slice(0,5),
+    actor: STATE.currentUser.name,
+    role: 'Manager/Owner',
+    action: 'Reset PIN Kasir',
+    reason: `Reset PIN untuk akun kasir ${u.name}`
+  });
+  renderUsers();
+  showToast(`PIN untuk ${u.name} berhasil diatur ulang.`);
+}
+</script>
+</body>
+</html>
