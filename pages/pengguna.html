@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manajemen Pengguna | Minimarket Mart</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/accessibility.css">
+  <script defer src="../assets/js/components.js"></script>
+  <script defer src="../assets/js/navigation.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+</head>
+<body data-page="pengguna" data-required-role="manager">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="app-header"><div class="brand"><span>Minimarket Mart</span><span id="header-role-badge" class="role-pill"></span><span id="header-user-name" class="brand-user"></span></div><button class="btn btn-outline btn-sm" type="button" data-logout>Keluar (Logout)</button></header>
+  <nav id="rbac-nav" class="nav-tabs" aria-label="Navigasi utama"></nav>
+  <main id="main-content" class="container">
+    <h1 class="page-title">Manajemen Pengguna &amp; Reset PIN Kasir</h1>
+    <section class="card" aria-labelledby="users-heading">
+      <h2 id="users-heading">Daftar Pengguna</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Daftar pengguna; geser secara horizontal bila diperlukan">
+        <table><caption>Pengguna dan status akun</caption><thead><tr><th scope="col">Nama</th><th scope="col">Peran</th><th scope="col">Kredensial</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead><tbody id="users-tbody"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

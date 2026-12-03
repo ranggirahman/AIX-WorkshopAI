@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operational Center | Minimarket Mart</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/accessibility.css">
+  <script defer src="../assets/js/components.js"></script>
+  <script defer src="../assets/js/navigation.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+</head>
+<body data-page="dashboard" data-required-role="manager">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="app-header"><div class="brand"><span>Minimarket Mart</span><span id="header-role-badge" class="role-pill"></span><span id="header-user-name" class="brand-user"></span></div><button class="btn btn-outline btn-sm" type="button" data-logout>Keluar (Logout)</button></header>
+  <nav id="rbac-nav" class="nav-tabs" aria-label="Navigasi utama"></nav>
+  <main id="main-content" class="container">
+    <h1 class="page-title">Operational Center &amp; Persetujuan</h1>
+    <section class="kpi-grid" aria-label="Ringkasan operasional hari ini">
+      <div class="kpi-card"><div class="kpi-title">Omzet Hari Ini (Shift Berjalan)</div><div class="kpi-val" id="kpi-omzet">Rp 4.850.000</div><div class="kpi-sub">Periode: Hari Ini (03 Des 2026)</div></div>
+      <div class="kpi-card"><div class="kpi-title">Jumlah Transaksi</div><div class="kpi-val" id="kpi-trx">64</div><div class="kpi-sub">Periode: Hari Ini</div></div>
+      <div class="kpi-card"><div class="kpi-title">Rata-rata Nilai Transaksi</div><div class="kpi-val" id="kpi-avg">Rp 75.781</div><div class="kpi-sub">Periode: Hari Ini</div></div>
+      <div class="kpi-card"><div class="kpi-title">Laba Kotor (Hanya Manager/Owner)</div><div class="kpi-val" id="kpi-profit">Rp 1.120.000</div><div class="kpi-sub">Margin Rata-rata: 23.1%</div></div>
+    </section>
+    <section class="card" aria-labelledby="approval-heading">
+      <h2 id="approval-heading">Antrean Persetujuan Aksi Sensitif</h2>
+      <div class="table-wrap" tabindex="0" role="region" data-table="approval" aria-label="Antrean persetujuan; geser secara horizontal bila diperlukan">
+        <table><caption>Permintaan yang menunggu keputusan</caption><thead><tr><th scope="col">Waktu</th><th scope="col">Jenis Aksi</th><th scope="col">Pelaku (Kasir)</th><th scope="col">Detail &amp; Alasan</th><th scope="col">Keputusan Manager</th></tr></thead><tbody id="approval-tbody"></tbody></table>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="manager-stock-heading">
+      <h2 id="manager-stock-heading">Pantauan Stok, HPP &amp; Manajemen Harga Jual</h2>
+      <div class="table-wrap" tabindex="0" role="region" data-table="manager-stock" aria-label="Stok dan harga; geser secara horizontal bila diperlukan">
+        <table><caption>Stok, harga pokok, harga jual, dan tanggal kedaluwarsa</caption><thead><tr><th scope="col">Kode</th><th scope="col">Nama Barang</th><th scope="col">Harga Modal (HPP)</th><th scope="col">Harga Jual</th><th scope="col">Margin</th><th scope="col">Stok</th><th scope="col">Kedaluwarsa</th><th scope="col">Aksi</th></tr></thead><tbody id="manager-stok-tbody"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

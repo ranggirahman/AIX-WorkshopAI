@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cek Stok | Minimarket Mart</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/accessibility.css">
+  <script defer src="../assets/js/components.js"></script>
+  <script defer src="../assets/js/navigation.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+</head>
+<body data-page="kasir-stok" data-required-role="kasir">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="app-header"><div class="brand"><span>Minimarket Mart</span><span id="header-role-badge" class="role-pill"></span><span id="header-user-name" class="brand-user"></span></div><button class="btn btn-outline btn-sm" type="button" data-logout>Keluar (Logout)</button></header>
+  <nav id="rbac-nav" class="nav-tabs" aria-label="Navigasi utama"></nav>
+  <main id="main-content" class="container">
+    <h1 class="page-title">Cek Stok Barang</h1>
+    <section class="card" aria-labelledby="stock-heading">
+      <h2 id="stock-heading">Ketersediaan Stok (Mode Lihat Saja / Read-Only) <span class="badge badge-warn">HPP &amp; Margin Disembunyikan oleh RBAC</span></h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Daftar ketersediaan stok; geser secara horizontal bila diperlukan">
+        <table>
+          <caption>Ketersediaan barang untuk kasir</caption>
+          <thead><tr><th scope="col">Kode</th><th scope="col">Nama Barang</th><th scope="col">Harga Jual</th><th scope="col">Sisa Stok</th><th scope="col">Status</th></tr></thead>
+          <tbody id="kasir-stok-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

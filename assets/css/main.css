@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+  --primary: #1e40af;
+  --primary-hover: #1d4ed8;
+  --secondary: #0f766e;
+  --danger: #b91c1c;
+  --warning: #854d0e;
+  --success: #166534;
+  --bg: #f1f5f9;
+  --card: #fff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --focus: #7c3aed;
+  --radius: 10px;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.5; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+a { color: var(--primary); }
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}

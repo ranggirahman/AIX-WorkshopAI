@@ -1,0 +1,7 @@
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+::selection { color: #fff; background: #1e3a8a; }
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight; }
+  .btn, .nav-btn, .mode-tab { border: 1px solid ButtonText; }
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layar Transaksi (POS) | Minimarket Mart</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/accessibility.css">
+  <script defer src="../assets/js/components.js"></script>
+  <script defer src="../assets/js/navigation.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+</head>
+<body data-page="kasir-pos" data-required-role="kasir">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="app-header">
+    <div class="brand"><span>Minimarket Mart</span><span id="header-role-badge" class="role-pill"></span><span id="header-user-name" class="brand-user"></span></div>
+    <button class="btn btn-outline btn-sm" type="button" data-logout>Keluar (Logout)</button>
+  </header>
+  <nav id="rbac-nav" class="nav-tabs" aria-label="Navigasi utama"></nav>
+  <main id="main-content" class="container">
+    <h1 class="page-title">Layar Transaksi (POS)</h1>
+    <div class="grid-pos">
+      <section class="card" aria-labelledby="pos-items-heading">
+        <h2 id="pos-items-heading">Barang Transaksi <span class="muted-note">Fokus otomatis pada kolom barcode</span></h2>
+        <div class="barcode-entry">
+          <label class="sr-only" for="barcode-input">Pindai barcode atau masukkan kode barang</label>
+          <input type="text" id="barcode-input" class="form-control" placeholder="Kode barang (cth: BRG01) lalu Enter..." autocomplete="off">
+          <button class="btn btn-primary btn-sm" type="button" data-add-product>Tambah</button>
+        </div>
+        <div class="catalog" aria-label="Katalog cepat">
+          <span class="muted-note">Katalog Cepat:</span>
+          <button class="btn btn-outline btn-sm" type="button" data-add-code="BRG01">BRG01 - Beras 5kg (Rp 68.000)</button>
+          <button class="btn btn-outline btn-sm" type="button" data-add-code="BRG02">BRG02 - Minyak 2L (Rp 34.000)</button>
+          <button class="btn btn-outline btn-sm" type="button" data-add-code="BRG03">BRG03 - Gula 1kg (Rp 17.500)</button>
+          <button class="btn btn-outline btn-sm" type="button" data-add-code="BRG04">BRG04 - Susu UHT (Rp 18.000)</button>
+          <button class="btn btn-outline btn-sm" type="button" data-add-code="BRG05">BRG05 - Mie Instan (Rp 3.500)</button>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Daftar barang di keranjang; geser secara horizontal bila diperlukan">
+          <table>
+            <caption>Isi keranjang belanja</caption>
+            <thead><tr><th scope="col">Kode</th><th scope="col">Nama Barang</th><th scope="col">Harga Jual</th><th scope="col">Qty</th><th scope="col">Subtotal</th><th scope="col">Aksi</th></tr></thead>
+            <tbody id="cart-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="payment-heading">
+        <h2 id="payment-heading">Ringkasan Pembayaran</h2>
+        <div class="summary-row"><span>Jumlah Item</span><span id="pos-qty">0</span></div>
+        <div class="summary-row"><span>Subtotal</span><span id="pos-subtotal">Rp 0</span></div>
+        <div class="summary-row"><span>Diskon Manual</span><span id="pos-discount">Rp 0</span></div>
+        <div class="summary-row summary-total"><span>Total Bayar</span><span id="pos-total">Rp 0</span></div>
+        <div class="inline-actions">
+          <button class="btn btn-warning btn-sm" type="button" data-request-discount>Diskon Manual (Otorisasi)</button>
+          <button class="btn btn-danger btn-sm" type="button" data-request-void>Ajukan Void Transaksi</button>
+        </div>
+        <div class="form-group">
+          <label for="pay-method">Metode Pembayaran</label>
+          <select id="pay-method" class="form-control">
+            <option value="tunai">Tunai (Cash)</option>
+            <option value="qris">Non-Tunai (QRIS / Debit)</option>
+          </select>
+        </div>
+        <div id="cash-calc-box" class="form-group">
+          <label for="cash-received">Uang Diterima (Rp)</label>
+          <input type="number" id="cash-received" class="form-control" placeholder="0" min="0" step="1" inputmode="numeric">
+          <p class="change-line">Kembalian: <output id="cash-change">Rp 0</output></p>
+        </div>
+        <button class="btn btn-success" type="button" data-complete-transaction>Selesaikan Pembayaran</button>
+      </section>
+    </div>
+  </main>
+  <div id="auth-modal" class="modal-backdrop hidden">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <h2 id="modal-title">Otorisasi Manager Diperlukan</h2>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-extra-fields"></div>
+      <div class="form-group">
+        <label for="manager-auth-pin">PIN Otorisasi Manager (6 Digit)</label>
+        <input type="password" id="manager-auth-pin" class="form-control" maxlength="6" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN Manager">
+      </div>
+      <p id="modal-error" class="error-msg" role="alert" aria-live="assertive"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline btn-sm" type="button" data-close-modal>Batal</button>
+        <button class="btn btn-primary btn-sm" type="button" data-submit-auth>Verifikasi &amp; Jalankan</button>
+      </div>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

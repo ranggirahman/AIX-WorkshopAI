@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jejak Audit | Minimarket Mart</title>
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/accessibility.css">
+  <script defer src="../assets/js/components.js"></script>
+  <script defer src="../assets/js/navigation.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+</head>
+<body data-page="audit" data-required-role="manager">
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+  <header class="app-header"><div class="brand"><span>Minimarket Mart</span><span id="header-role-badge" class="role-pill"></span><span id="header-user-name" class="brand-user"></span></div><button class="btn btn-outline btn-sm" type="button" data-logout>Keluar (Logout)</button></header>
+  <nav id="rbac-nav" class="nav-tabs" aria-label="Navigasi utama"></nav>
+  <main id="main-content" class="container">
+    <h1 class="page-title">Jejak Audit Aktivitas</h1>
+    <section class="card" aria-labelledby="audit-heading">
+      <h2 id="audit-heading">Jejak Audit Aktivitas Sensitif (Immutable / Hanya Baca) <span class="badge badge-ok">Tidak Dapat Dihapus</span></h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Riwayat aktivitas sensitif; geser secara horizontal bila diperlukan">
+        <table><caption>Riwayat audit</caption><thead><tr><th scope="col">Waktu</th><th scope="col">Pelaku</th><th scope="col">Peran</th><th scope="col">Aktivitas</th><th scope="col">Alasan / Keterangan</th></tr></thead><tbody id="audit-tbody"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
