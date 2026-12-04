@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1e40af">
-  <title>Masuk | Minimarket POS &amp; RBAC</title>
+  <title>Masuk | Minimarket Mart</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
@@ -28,8 +29,7 @@
   <main id="main-content" class="login-wrapper">
     <section class="login-card" aria-labelledby="login-title">
       <img class="login-logo" src="assets/logo.svg" alt="Minimarket Mart">
-      <h1 id="login-title">Minimarket POS &amp; RBAC</h1>
-      <p class="sub">Pintu Masuk Tunggal — Sistem Terkendali Peran</p>
+      <h1 id="login-title" class="login-title">Masuk ke Minimarket Mart</h1>
 
       <div class="mode-tabs" role="tablist" aria-label="Metode masuk">
         <button id="tab-pin" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="form-pin" data-login-mode="pin">PIN 6 Digit (Kasir)</button>
@@ -68,9 +68,13 @@
 
       <p id="login-error" class="error-msg" role="alert" aria-live="assertive"></p>
       <aside class="demo-hint" aria-label="Kredensial uji prototipe">
-        <strong>Kredensial Uji Prototipe:</strong><br>
-        Kasir (Budi): PIN <code>123456</code> | Kasir (Siti): PIN <code>654321</code><br>
-        Manager/Owner (Andi): <code>manager@minimarket.id</code> / <code>admin123</code> (PIN Otorisasi: <code>999999</code>)
+        <details>
+          <summary>Kredensial Uji Prototipe</summary>
+          <div class="demo-credentials">
+            Kasir (Budi): PIN <code>123456</code> | Kasir (Siti): PIN <code>654321</code><br>
+            Manager/Owner (Andi): <code>manager@minimarket.id</code> / <code>admin123</code> (PIN Otorisasi: <code>999999</code>)
+          </div>
+        </details>
       </aside>
     </section>
   </main>

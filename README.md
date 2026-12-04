@@ -1,4 +1,4 @@
-# Minimarket POS & RBAC
+# Minimarket Mart
 
 Prototipe interaktif minimarket dengan login berbasis peran, transaksi kasir, stok, persetujuan manager, jejak audit, dan manajemen pengguna. Setiap tampilan aplikasi tersedia sebagai halaman HTML tersendiri, dengan CSS dan JavaScript bersama di folder `assets/`.
 

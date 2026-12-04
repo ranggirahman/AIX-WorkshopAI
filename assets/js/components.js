@@ -40,7 +40,7 @@
     if (!dialog) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      if (window.App) window.App.closeAuthModal();
+      if (window.App) window.App.closeActiveModal();
       return;
     }
     if (event.key !== 'Tab') return;

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Operational Center | Minimarket Mart</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/css/main.css">
   <link rel="stylesheet" href="../assets/css/layout.css">
   <link rel="stylesheet" href="../assets/css/components.css">
@@ -37,6 +38,23 @@
       </div>
     </section>
   </main>
+  <div id="edit-price-modal" class="modal-backdrop hidden">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-price-title" aria-describedby="edit-price-desc">
+      <h2 id="edit-price-title">Ubah Harga Jual</h2>
+      <p id="edit-price-desc" class="modal-desc"></p>
+      <form id="edit-price-form" novalidate>
+        <div class="form-group">
+          <label for="edit-price-value">Harga Jual Baru (Rp)</label>
+          <input type="text" id="edit-price-value" class="form-control" inputmode="numeric" autocomplete="off" required>
+        </div>
+        <p id="edit-price-error" class="error-msg" role="alert" aria-live="assertive"></p>
+        <div class="modal-actions">
+          <button class="btn btn-outline btn-sm" type="button" data-close-price-modal>Batal <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#x"></use></svg></button>
+          <button class="btn btn-primary btn-sm" type="submit">Simpan Harga <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#check"></use></svg></button>
+        </div>
+      </form>
+    </section>
+  </div>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 </body>
 </html>

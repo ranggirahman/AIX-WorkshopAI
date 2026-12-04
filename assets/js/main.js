@@ -49,6 +49,7 @@
   }
 
   const STATE = readState();
+  let editingProductIndex = null;
 
   function saveState() {
     try {
@@ -193,6 +194,12 @@
       renderKasirStok();
     } else if (page === 'dashboard') {
       renderManagerDashboard();
+      document.getElementById('edit-price-form').addEventListener('submit', submitPriceEdit);
+      document.querySelector('[data-close-price-modal]').addEventListener('click', closePriceEditModal);
+      document.getElementById('edit-price-value').addEventListener('input', () => {
+        document.getElementById('edit-price-error').textContent = '';
+        document.getElementById('edit-price-value').removeAttribute('aria-invalid');
+      });
     } else if (page === 'audit') {
       renderAudit();
     } else if (page === 'pengguna') {
@@ -359,6 +366,15 @@
     STATE.pendingAction = null;
   }
 
+  function closeActiveModal() {
+    const priceModal = document.getElementById('edit-price-modal');
+    if (priceModal && !priceModal.classList.contains('hidden')) {
+      closePriceEditModal();
+      return;
+    }
+    closeAuthModal();
+  }
+
   function submitManagerAuth() {
     const pin = document.getElementById('manager-auth-pin').value;
     const manager = STATE.users.find((user) => user.role === 'manager' && user.authPin === pin);
@@ -484,13 +500,39 @@
   function changePrice(index) {
     const product = STATE.products[index];
     if (!product) return;
-    const value = window.prompt(`Ubah harga jual untuk "${product.name}"\nHarga saat ini: ${product.price}\nMasukkan harga jual baru (Rp):`, product.price);
-    if (value === null || value.trim() === '') return;
-    if (!/^\d+$/.test(value.trim()) || Number(value) <= 0) {
-      window.alert('Harga tidak valid. Masukkan bilangan bulat lebih besar dari nol.');
+    editingProductIndex = index;
+    document.getElementById('edit-price-title').textContent = 'Ubah Harga Jual';
+    document.getElementById('edit-price-desc').textContent = `${product.name} (${product.code}) — harga saat ini ${formatRp(product.price)}.`;
+    document.getElementById('edit-price-value').value = String(product.price);
+    document.getElementById('edit-price-error').textContent = '';
+    document.getElementById('edit-price-value').removeAttribute('aria-invalid');
+    UIComponents.openDialog(document.getElementById('edit-price-modal'));
+    document.getElementById('edit-price-value').select();
+  }
+
+  function closePriceEditModal() {
+    UIComponents.closeDialog(document.getElementById('edit-price-modal'));
+    editingProductIndex = null;
+  }
+
+  function submitPriceEdit(event) {
+    event.preventDefault();
+    const value = document.getElementById('edit-price-value').value.trim();
+    const newPrice = Number(value);
+    const error = document.getElementById('edit-price-error');
+    const input = document.getElementById('edit-price-value');
+    if (!/^\d+$/.test(value) || !Number.isSafeInteger(newPrice) || newPrice <= 0) {
+      error.textContent = 'Harga tidak valid. Masukkan bilangan bulat lebih besar dari nol.';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
       return;
     }
-    const newPrice = Number(value);
+    const product = STATE.products[editingProductIndex];
+    if (!product) {
+      closePriceEditModal();
+      throw new Error('Barang yang akan diubah harganya tidak ditemukan.');
+    }
+    const index = editingProductIndex;
     const oldPrice = product.price;
     product.price = newPrice;
     STATE.audits.unshift({
@@ -501,7 +543,9 @@
       reason: `${product.code} (${product.name}): ${formatRp(oldPrice)} -> ${formatRp(newPrice)}`
     });
     saveState();
+    closePriceEditModal();
     renderManagerDashboard();
+    document.querySelector(`[data-action="change-price"][data-index="${index}"]`).focus();
     notify(`Harga ${product.name} diperbarui menjadi ${formatRp(newPrice)}.`);
   }
 
@@ -579,7 +623,8 @@
     logout,
     attemptUnauthorizedRoute,
     renderPage,
-    closeAuthModal
+    closeAuthModal,
+    closeActiveModal
   };
   Navigation.init();
 }());

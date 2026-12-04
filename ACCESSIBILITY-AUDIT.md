@@ -1,4 +1,4 @@
-# Accessibility audit — Minimarket POS & RBAC
+# Accessibility audit — Minimarket Mart
 
 ## Cakupan dan batasan
 
