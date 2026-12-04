@@ -20,7 +20,7 @@
     users: [
       { id: 'U1', name: 'Budi Santoso', role: 'kasir', pin: '123456', active: true },
       { id: 'U2', name: 'Siti Aminah', role: 'kasir', pin: '654321', active: true },
-      { id: 'U3', name: 'Andi Wijaya (Owner)', role: 'manager', email: 'manager@minimarket.id', pass: 'admin123', authPin: '999999', active: true }
+      { id: 'U3', name: 'Andi Wijaya', role: 'manager', email: 'manager@minimarket.id', pass: 'admin123', authPin: '999999', active: true }
     ],
     approvals: [
       { id: 'APR-01', time: '14:20', type: 'Selisih Stok Opname', actor: 'Budi Santoso', detail: 'BRG04 Susu UHT selisih -1 dus (kemasan penyok)', status: 'pending' }

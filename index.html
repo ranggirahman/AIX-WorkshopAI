@@ -32,12 +32,12 @@
       <h1 id="login-title" class="login-title">Masuk ke Minimarket Mart</h1>
 
       <div class="mode-tabs" role="tablist" aria-label="Metode masuk">
-        <button id="tab-pin" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="form-pin" data-login-mode="pin">PIN 6 Digit (Kasir)</button>
-        <button id="tab-email" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="form-email" data-login-mode="email" tabindex="-1">Email &amp; Sandi (Manager)</button>
+        <button id="tab-pin" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="form-pin" data-login-mode="pin">Kasir</button>
+        <button id="tab-email" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="form-email" data-login-mode="email" tabindex="-1">Manager</button>
       </div>
 
       <form id="form-pin" role="tabpanel" aria-labelledby="tab-pin">
-        <p class="form-instruction">Masukkan 6 digit PIN Kasir Anda. Setiap kotak berisi satu digit.</p>
+        <p class="form-instruction">Masukkan 6 digit PIN Kasir Anda.</p>
         <div class="pin-boxes" id="pin-container" aria-label="PIN kasir, enam digit">
           <label class="sr-only" for="pin-1">Digit PIN 1 dari 6</label><input id="pin-1" type="password" maxlength="1" class="pin-box" inputmode="numeric" pattern="[0-9]" autocomplete="one-time-code" required>
           <label class="sr-only" for="pin-2">Digit PIN 2 dari 6</label><input id="pin-2" type="password" maxlength="1" class="pin-box" inputmode="numeric" pattern="[0-9]" required>
@@ -51,7 +51,7 @@
 
       <form id="form-email" class="hidden" role="tabpanel" aria-labelledby="tab-email" aria-hidden="true">
         <div class="form-group">
-          <label for="login-email">Email Manager / Owner</label>
+          <label for="login-email">Email</label>
           <input type="email" id="login-email" class="form-control" autocomplete="username" placeholder="manager@minimarket.id" required>
         </div>
         <div class="form-group">
