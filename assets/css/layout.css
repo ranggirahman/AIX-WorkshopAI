@@ -22,8 +22,9 @@
 .pin-boxes { display: flex; justify-content: center; gap: 8px; margin: 16px 0; }
 .pin-box { width: min(46px, 13vw); height: 54px; text-align: center; font-size: 1.375rem; font-weight: 700; }
 .pw-wrap { position: relative; }
-.pw-wrap .form-control { padding-right: 92px; }
-.pw-toggle { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); }
+.pw-wrap .form-control { padding-right: 60px; }
+.pw-toggle { position: absolute; top: 50%; right: 8px; display: grid; place-items: center; width: 44px; padding: 0; color: var(--muted); background: transparent; border: 0; transform: translateY(-50%); }
+.pw-toggle .action-icon { margin-left: 0; vertical-align: middle; }
 .demo-hint { margin-top: 20px; padding: 12px; color: #1e3a8a; background: #eff6ff; border-radius: 8px; font-size: .8rem; }
 .app-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--border); }
 .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--primary); font-size: 1.125rem; font-weight: 700; }

@@ -16,7 +16,7 @@
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
   <header class="app-header">
     <div class="brand"><img class="brand-logo" src="../assets/logo.svg" alt="Minimarket Mart"><span id="header-role-badge" class="role-pill"></span><span id="header-user-name" class="brand-user"></span></div>
-    <button class="btn btn-outline btn-sm" type="button" data-logout>Keluar (Logout)</button>
+    <button class="btn btn-outline btn-sm" type="button" data-logout>Keluar <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#log-out"></use></svg></button>
   </header>
   <nav id="rbac-nav" class="nav-tabs" aria-label="Navigasi utama"></nav>
   <main id="main-content" class="container">
@@ -27,7 +27,7 @@
         <div class="barcode-entry">
           <label class="sr-only" for="barcode-input">Pindai barcode atau masukkan kode barang</label>
           <input type="text" id="barcode-input" class="form-control" placeholder="Kode barang (cth: BRG01) lalu Enter..." autocomplete="off">
-          <button class="btn btn-primary btn-sm" type="button" data-add-product>Tambah</button>
+          <button class="btn btn-primary btn-sm" type="button" data-add-product>Tambah <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#plus"></use></svg></button>
         </div>
         <div class="catalog" aria-label="Katalog cepat">
           <span class="muted-note">Katalog Cepat:</span>
@@ -52,8 +52,8 @@
         <div class="summary-row"><span>Diskon Manual</span><span id="pos-discount">Rp 0</span></div>
         <div class="summary-row summary-total"><span>Total Bayar</span><span id="pos-total">Rp 0</span></div>
         <div class="inline-actions">
-          <button class="btn btn-warning btn-sm" type="button" data-request-discount>Diskon Manual (Otorisasi)</button>
-          <button class="btn btn-danger btn-sm" type="button" data-request-void>Ajukan Void Transaksi</button>
+          <button class="btn btn-warning btn-sm" type="button" data-request-discount>Ajukan Diskon <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#arrow-right"></use></svg></button>
+          <button class="btn btn-danger btn-sm" type="button" data-request-void>Ajukan Void <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#arrow-right"></use></svg></button>
         </div>
         <div class="form-group">
           <label for="pay-method">Metode Pembayaran</label>
@@ -67,7 +67,7 @@
           <input type="number" id="cash-received" class="form-control" placeholder="0" min="0" step="1" inputmode="numeric">
           <p class="change-line">Kembalian: <output id="cash-change">Rp 0</output></p>
         </div>
-        <button class="btn btn-success" type="button" data-complete-transaction>Selesaikan Pembayaran</button>
+        <button class="btn btn-success" type="button" data-complete-transaction>Bayar <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#check"></use></svg></button>
       </section>
     </div>
   </main>
@@ -82,8 +82,8 @@
       </div>
       <p id="modal-error" class="error-msg" role="alert" aria-live="assertive"></p>
       <div class="modal-actions">
-        <button class="btn btn-outline btn-sm" type="button" data-close-modal>Batal</button>
-        <button class="btn btn-primary btn-sm" type="button" data-submit-auth>Verifikasi &amp; Jalankan</button>
+        <button class="btn btn-outline btn-sm" type="button" data-close-modal>Batal <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#x"></use></svg></button>
+        <button class="btn btn-primary btn-sm" type="button" data-submit-auth>Verifikasi <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#check"></use></svg></button>
       </div>
     </section>
   </div>

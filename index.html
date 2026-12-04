@@ -19,9 +19,9 @@
     <div><span class="proto-badge">MODE PROTOTIPE (BUKAN PRODUKSI)</span><span>Minimarket Management RBAC — Interactive Wireframe v1.0</span></div>
     <div class="proto-actions" aria-label="Uji akses prototipe">
       <span>Quick-Switch Uji RBAC:</span>
-      <button type="button" class="btn-compact" data-quick-switch="kasir">Masuk sebagai Kasir</button>
-      <button type="button" class="btn-compact" data-quick-switch="manager">Masuk sebagai Manager/Owner</button>
-      <button type="button" class="btn-compact" data-unauthorized-test>Uji Akses Ilegal ke Halaman Manager (TC-02)</button>
+      <button type="button" class="btn-compact" data-quick-switch="kasir" aria-label="Masuk sebagai Kasir">Kasir: Masuk <svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/feather-icons.svg#arrow-right"></use></svg></button>
+      <button type="button" class="btn-compact" data-quick-switch="manager" aria-label="Masuk sebagai Manager atau Owner">Manager: Masuk <svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/feather-icons.svg#arrow-right"></use></svg></button>
+      <button type="button" class="btn-compact" data-unauthorized-test aria-label="Uji akses ilegal ke halaman Manager (TC-02)">Uji Akses <svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/feather-icons.svg#arrow-right"></use></svg></button>
     </div>
   </div>
 
@@ -46,7 +46,7 @@
           <label class="sr-only" for="pin-5">Digit PIN 5 dari 6</label><input id="pin-5" type="password" maxlength="1" class="pin-box" inputmode="numeric" pattern="[0-9]" required>
           <label class="sr-only" for="pin-6">Digit PIN 6 dari 6</label><input id="pin-6" type="password" maxlength="1" class="pin-box" inputmode="numeric" pattern="[0-9]" required>
         </div>
-        <button type="submit" class="btn btn-primary">Masuk sebagai Kasir</button>
+        <button type="submit" class="btn btn-primary" aria-label="Masuk sebagai Kasir">Masuk <svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/feather-icons.svg#arrow-right"></use></svg></button>
       </form>
 
       <form id="form-email" class="hidden" role="tabpanel" aria-labelledby="tab-email" aria-hidden="true">
@@ -58,10 +58,12 @@
           <label for="login-password">Kata Sandi</label>
           <div class="pw-wrap">
             <input type="password" id="login-password" class="form-control" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
-            <button type="button" class="pw-toggle" data-toggle-password aria-pressed="false">Tampilkan</button>
+            <button type="button" class="pw-toggle" data-toggle-password aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi">
+              <svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/feather-icons.svg#eye"></use></svg>
+            </button>
           </div>
         </div>
-        <button type="submit" class="btn btn-primary">Masuk sebagai Manager/Owner</button>
+        <button type="submit" class="btn btn-primary" aria-label="Masuk sebagai Manager atau Owner">Masuk <svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/feather-icons.svg#arrow-right"></use></svg></button>
       </form>
 
       <p id="login-error" class="error-msg" role="alert" aria-live="assertive"></p>

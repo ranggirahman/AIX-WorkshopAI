@@ -136,8 +136,10 @@
     const button = event.currentTarget;
     const show = input.type === 'password';
     input.type = show ? 'text' : 'password';
-    button.textContent = show ? 'Sembunyikan' : 'Tampilkan';
-    button.setAttribute('aria-pressed', String(show));
+    const label = show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.querySelector('use').setAttribute('href', `assets/feather-icons.svg#${show ? 'eye-off' : 'eye'}`);
   }
 
   function quickSwitch(role) {
@@ -252,7 +254,7 @@
           <td>${formatRp(item.price)}</td>
           <td>${item.qty}</td>
           <td><strong>${formatRp(item.price * item.qty)}</strong></td>
-          <td><button class="btn btn-danger btn-sm" type="button" data-action="remove-item" data-index="${index}">Hapus</button></td>
+          <td><button class="btn btn-danger btn-sm" type="button" data-action="remove-item" data-index="${index}">Hapus <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#x"></use></svg></button></td>
         </tr>`).join('');
     }
     const quantity = STATE.cart.reduce((sum, item) => sum + item.qty, 0);
@@ -447,8 +449,8 @@
       <tr>
         <td>${escapeHtml(item.time)}</td><td><strong>${escapeHtml(item.type)}</strong></td>
         <td>${escapeHtml(item.actor)}</td><td>${escapeHtml(item.detail)}</td>
-        <td><button class="btn btn-success btn-sm" type="button" data-action="approve" data-index="${index}">Setujui ${escapeHtml(item.type)}</button>
-        <button class="btn btn-danger btn-sm" type="button" data-action="reject" data-index="${index}">Tolak ${escapeHtml(item.type)}</button></td>
+        <td><button class="btn btn-success btn-sm" type="button" data-action="approve" data-index="${index}">Setujui <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#check"></use></svg></button>
+        <button class="btn btn-danger btn-sm" type="button" data-action="reject" data-index="${index}">Tolak <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#x"></use></svg></button></td>
       </tr>`).join('') : '<tr><td colspan="5">Tidak ada antrean menunggu persetujuan.</td></tr>';
     document.getElementById('manager-stok-tbody').innerHTML = STATE.products.map((product, index) => {
       const margin = Math.round(((product.price - product.hpp) / product.price) * 100);
@@ -458,7 +460,7 @@
         <td><span class="badge badge-ok">${margin}%</span></td>
         <td>${product.stock <= 6 ? `<span class="badge badge-danger">${product.stock} (Menipis)</span>` : product.stock}</td>
         <td>${escapeHtml(product.exp)}</td>
-        <td><button class="btn btn-outline btn-sm" type="button" data-action="change-price" data-index="${index}">Ubah Harga ${escapeHtml(product.name)}</button></td>
+        <td><button class="btn btn-outline btn-sm" type="button" data-action="change-price" data-index="${index}">Ubah Harga <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#edit-2"></use></svg></button></td>
       </tr>`;
     }).join('');
   }
@@ -519,8 +521,8 @@
           : `Email: ${escapeHtml(user.email)}<br>PIN Otorisasi: ${escapeHtml(user.authPin)}`}</td>
         <td><span class="badge badge-ok">${user.active ? 'Aktif' : 'Nonaktif'}</span></td>
         <td>${user.role === 'kasir'
-          ? `<button class="btn btn-outline btn-sm" type="button" data-action="reset-pin" data-index="${index}">Reset PIN untuk ${escapeHtml(user.name)}</button>`
-          : `<button class="btn btn-outline btn-sm" type="button" data-action="reset-manager-pin" data-index="${index}">Reset PIN Otorisasi Manager</button>`}</td>
+          ? `<button class="btn btn-outline btn-sm" type="button" data-action="reset-pin" data-index="${index}">Reset PIN <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#refresh-cw"></use></svg></button>`
+          : `<button class="btn btn-outline btn-sm" type="button" data-action="reset-manager-pin" data-index="${index}">Reset PIN Otorisasi <svg class="action-icon" aria-hidden="true" focusable="false"><use href="../assets/feather-icons.svg#refresh-cw"></use></svg></button>`}</td>
       </tr>`).join('');
   }
 
